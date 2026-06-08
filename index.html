@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory-free enabler — vilken vertikal vinner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe4; --paper-2:#ece6d6; --ink:#1b1813; --ink-soft:#48413a;
+    --muted:#8c8475; --line:#d6cfbd;
+    --a:#2f5d50; --b:#b9772a; --c:#9a9384; --accent:#c8542b;
+    --gold:#b8902f; --green:#2f5d50; --red:#a8442e;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 10% -5%,#fbf8f0 0,transparent 45%),
+      radial-gradient(circle at 95% 0%,#efe9da 0,transparent 38%);}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .serif{font-family:"Fraunces",serif}
+  .mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.02em}
+
+  header.hero{padding:80px 0 44px;border-bottom:2px solid var(--ink)}
+  .meta-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:30px}
+  .meta-top .accent{color:var(--accent)}
+  h1.title{font-family:"Fraunces",serif;font-weight:560;font-size:clamp(36px,6.5vw,72px);
+    line-height:1;letter-spacing:-.02em;max-width:16ch}
+  h1.title em{font-style:italic;color:var(--accent)}
+  .lede{font-size:clamp(17px,2vw,20px);color:var(--ink-soft);max-width:62ch;margin-top:24px}
+  .lede b{color:var(--ink);font-weight:600}
+
+  /* verdict banner */
+  .verdict-banner{background:var(--ink);color:var(--paper);border-radius:6px;
+    margin:40px 0;padding:38px 38px;position:relative;overflow:hidden}
+  .verdict-banner:after{content:"01";position:absolute;right:24px;top:8px;
+    font-family:"Fraunces",serif;font-size:130px;font-weight:700;color:rgba(255,255,255,.06);line-height:1}
+  .verdict-banner .lbl{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.24em;
+    text-transform:uppercase;color:#e8895f;margin-bottom:14px}
+  .verdict-banner h2{font-family:"Fraunces",serif;font-size:clamp(28px,4.5vw,44px);font-weight:560;
+    line-height:1.05;max-width:18ch;position:relative;z-index:2}
+  .verdict-banner h2 em{font-style:italic;color:#e8895f}
+  .verdict-banner p{color:#cfc7b8;font-size:16.5px;max-width:64ch;margin-top:16px;position:relative;z-index:2}
+  .conf{display:inline-block;margin-top:18px;border:1px solid #5a534a;border-radius:100px;
+    padding:6px 14px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:#d8b56a;letter-spacing:.08em}
+
+  section{padding:60px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+  h2.sec{font-family:"Fraunces",serif;font-weight:540;font-size:clamp(26px,4vw,40px);
+    line-height:1.05;letter-spacing:-.015em;max-width:22ch}
+  h2.sec em{font-style:italic;color:var(--accent)}
+  .sub{font-size:17px;color:var(--ink-soft);max-width:64ch;margin-top:16px}
+
+  /* ranked list */
+  .rank{margin-top:40px;display:flex;flex-direction:column;gap:14px}
+  .row{display:grid;grid-template-columns:54px 1fr;gap:20px;align-items:start;
+    background:#fff;border:1px solid var(--line);border-radius:5px;padding:22px 24px}
+  .row.win{border-color:var(--ink);border-width:2px;background:var(--paper-2)}
+  .rnum{font-family:"Fraunces",serif;font-size:40px;font-weight:700;color:var(--accent);line-height:.9}
+  .row.dim .rnum{color:var(--muted)}
+  .rbody h3{font-family:"Fraunces",serif;font-size:24px;font-weight:560;line-height:1.1;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .rbody .det{font-size:14.5px;color:var(--ink-soft);margin-top:8px}
+  .rbody .det b{color:var(--ink)}
+  .stat-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;
+    font-family:"IBM Plex Mono",monospace;color:var(--muted)}
+  .stat-row span b{color:var(--ink-soft);font-weight:500}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:500;letter-spacing:.1em;
+    padding:4px 10px;border-radius:100px;text-transform:uppercase;white-space:nowrap}
+  .tag.open{background:var(--green);color:#fff}
+  .tag.partial{background:var(--gold);color:#fff}
+  .tag.closed{background:var(--c);color:#fff}
+  .tag.best{background:var(--accent);color:#fff}
+
+  /* GLAS fit */
+  .fitgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .fit{background:var(--paper-2);border:1px solid var(--line);border-radius:5px;padding:24px;position:relative}
+  .fit .pos{font-family:"Fraunces",serif;font-size:14px;font-weight:700;color:var(--accent);
+    text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+  .fit h4{font-family:"Fraunces",serif;font-size:21px;font-weight:560;margin-bottom:8px}
+  .fit p{font-size:14px;color:var(--ink-soft)}
+
+  /* convergence */
+  .conv{background:linear-gradient(135deg,#2f5d50,#26483e);color:#eef3ef;border-radius:6px;
+    padding:42px 40px;margin-top:10px;position:relative;overflow:hidden}
+  .conv .eyebrow{color:#9ecbbd}
+  .conv h2{font-family:"Fraunces",serif;font-size:clamp(26px,4vw,38px);font-weight:560;
+    line-height:1.08;max-width:22ch}
+  .conv h2 em{font-style:italic;color:#f2c98a}
+  .conv p{font-size:16.5px;color:#cfe0d9;max-width:62ch;margin-top:16px}
+  .conv .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  .conv .cc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:5px;padding:20px}
+  .conv .cc .h{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;margin-bottom:10px}
+  .conv .cc.eyewear .h{color:#e8a07f} .conv .cc.jewel .h{color:#f2c98a}
+  .conv .cc ul{list-style:none;font-size:14px}
+  .conv .cc li{padding-left:18px;position:relative;margin-bottom:6px;color:#dde9e3}
+  .conv .cc li:before{content:"·";position:absolute;left:4px;font-weight:700}
+
+  /* ledger */
+  .ledger{margin-top:36px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .ldr{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--line)}
+  .ldr:last-child{border-bottom:none}
+  .ldr .st{padding:18px 20px;font-family:"IBM Plex Mono",monospace;font-size:12px;
+    letter-spacing:.06em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;gap:8px}
+  .ldr .st.v{background:#e7efe9;color:var(--green)}
+  .ldr .st.e{background:#f3ead7;color:var(--gold)}
+  .ldr .st.x{background:#f3e2dc;color:var(--red)}
+  .ldr .tx{padding:18px 22px;font-size:14.5px;color:var(--ink-soft);background:#fff}
+  .ldr .tx b{color:var(--ink)}
+
+  /* reco */
+  .reco{margin-top:34px;display:flex;flex-direction:column;gap:16px}
+  .reco .r{display:grid;grid-template-columns:34px 1fr;gap:16px;align-items:start}
+  .reco .n{font-family:"Fraunces",serif;font-size:26px;font-weight:700;color:var(--accent);line-height:1}
+  .reco .r p{font-size:16px;color:var(--ink-soft)} .reco .r p b{color:var(--ink)}
+
+  footer{padding:46px 0 70px}
+  .note{font-size:12px;color:var(--muted);font-family:"IBM Plex Mono",monospace;line-height:1.8;max-width:88ch}
+  .note a{color:var(--accent);text-decoration:none}
+
+  .rv{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:820px){
+    .fitgrid{grid-template-columns:1fr}
+    .conv .compare{grid-template-columns:1fr}
+    .row{grid-template-columns:40px 1fr;gap:14px}
+    .rnum{font-size:32px}
+    .ldr{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="meta-top">
+      <span>Inventory-free enabler · strategi-rapport</span>
+      <span><span class="accent">deep-research</span> · 6 vinklar · 28 källor · 25 claims verifierade</span>
+    </div>
+    <h1 class="title serif">Vilken vertikal <em>vinner</em> — och vilken GLAS kan lansera</h1>
+    <p class="lede">Vi letar efter en vertikal där on-demand skapar äkta <b>kund</b>-värde (Typ A), enabler-lagret är <b>öppet</b>, och som dessutom passar GLAS publik. Svaret är ovanligt rent: <b>samma vertikal vinner på alla tre.</b></p>
+
+    <div class="verdict-banner">
+      <div class="lbl">Bästa möjligheten 2026</div>
+      <h2 class="serif">Custom / personaliserade <em>smycken</em> — via en distribuerad "online-pizza"-guldsmedsmodell</h2>
+      <p>Starkast Typ A-pull (exakt mm-passform + självuttryck), mest öppna enabler-white-space av de gångbara vertikalerna (enda namngivna full-stack-enablern Gildform är US-only → EU/Norden öppet), och distribuerad produktion är möjlig eftersom lokala guldsmeder redan har gjuteri-kapacitet.</p>
+      <span class="conf">Konfidens: MEDIUM · nordisk white-space är inferred, ej direkt mätt</span>
+    </div>
+  </div>
+</header>
+
+<!-- TOP 5 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">Enabler-ranking 2026</div>
+    <h2 class="sec serif rv">Top 5 — sorterat på <em>öppen white-space</em> × pull</h2>
+    <div class="rank">
+
+      <div class="row win rv">
+        <div class="rnum">1</div>
+        <div class="rbody">
+          <h3>Custom smycken <span class="tag best">Bästa bet</span> <span class="tag open">Öppen i EU/Norden</span></h3>
+          <div class="det">Exakt ringstorlek + gravyr + självuttryck → lager fysiskt omöjligt (storlek×metall×design×sten). Metall i lager binder dessutom brutalt kapital. Gildform (US-only) är enda full-stack-enablern → Europa öppet.</div>
+          <div class="stat-row"><span><b>Pull:</b> stark</span><span><b>Incumbent:</b> Gildform (US)</span><span><b>Modell:</b> distribuerad lokal guldsmed</span></div>
+        </div>
+      </div>
+
+      <div class="row rv">
+        <div class="rnum">2</div>
+        <div class="rbody">
+          <h3>Made-to-measure kläder / skor <span class="tag partial">Delvis öppen</span></h3>
+          <div class="det">Tekniken finns (unspun Vega 3D-vävning: byxor på &lt;10 min från en telefonscan, ingen klipp-och-sy). Men <b>ingen neutral B2B-enabler dominerar</b> — unspun kör eget brand, inte enabler (bekräftat). White-space finns, men tekniken är kapital-/komplexitets-tung.</div>
+          <div class="stat-row"><span><b>Pull:</b> stark</span><span><b>Incumbent:</b> ingen neutral enabler</span></div>
+        </div>
+      </div>
+
+      <div class="row dim rv">
+        <div class="rnum">3</div>
+        <div class="rbody">
+          <h3>Personlig hudvård / kosmetik <span class="tag partial">Delvis tagen</span></h3>
+          <div class="det">Stark personaliserings-efterfrågan, men oftast <b>rekommendation/diagnostik + ingrediens-mix</b>, inte strikt made-to-order → svagare ren Typ A. Hög publik-fit för GLAS dock.</div>
+          <div class="stat-row"><span><b>Pull:</b> stark (men diffus)</span></div>
+        </div>
+      </div>
+
+      <div class="row dim rv">
+        <div class="rnum">4</div>
+        <div class="rbody">
+          <h3>Personliga supplements <span class="tag closed">Stängd</span></h3>
+          <div class="det">Stark pull, men <b>OK Capsule äger redan API-enabler-lagret</b> ("no inventory, no supply chain" + REST API + MCP). Liten öppning.</div>
+          <div class="stat-row"><span><b>Incumbent:</b> OK Capsule</span></div>
+        </div>
+      </div>
+
+      <div class="row dim rv">
+        <div class="rnum">5</div>
+        <div class="rbody">
+          <h3>Inramning / wall-art <span class="tag closed">Stängd</span></h3>
+          <div class="det">Stor men <b>Gelato/Printful/POD dominerar</b> med utbyggda distribuerade nät + API. Commodity-drift.</div>
+          <div class="stat-row"><span><b>Incumbent:</b> Gelato m.fl.</span></div>
+        </div>
+      </div>
+
+    </div>
+    <p class="note" style="margin-top:24px">Stängda (gå inte in): POD/wall-art (Gelato/Printful), supplements (OK Capsule), dental/restaurationer (Dandy + Glidewell $1,1B).</p>
+  </div>
+</section>
+
+<!-- GLAS FIT -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">GLAS-publik-filtret</div>
+    <h2 class="sec serif rv">Bäst att <em>lansera</em> för GLAS målgrupp</h2>
+    <p class="sub rv">Premium · nordisk · design-medveten · 40+ · kvinno-lutande. Vilka kan GLAS trovärdigt lansera en ny linje in i, med befintlig publik?</p>
+    <div class="fitgrid">
+      <div class="fit rv">
+        <div class="pos">1:a — stark</div>
+        <h4>Custom smycken</h4>
+        <p>Samma kund som köper premium-glasögon köper premium-smycken. Högt emotionellt/självuttrycks-värde, design-lett, premium-pris-tolerans.</p>
+      </div>
+      <div class="fit rv">
+        <div class="pos">2:a</div>
+        <h4>Personlig hudvård</h4>
+        <p>Stark publik-fit (40+ kvinnor, premium), men svagare som ren on-demand + delvis betjänad.</p>
+      </div>
+      <div class="fit rv">
+        <div class="pos">3:a — obelagd</div>
+        <h4>Persienner / hemtextil</h4>
+        <p>Trolig design-adjacens, men <b>ej belagd</b> som white-space i denna runda. Täckningsgap, inte ett nej.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONVERGENCE -->
+<section>
+  <div class="wrap">
+    <div class="conv rv">
+      <div class="eyebrow">Den verkliga insikten</div>
+      <h2 class="serif">Smycken vinner på <em>alla</em> tre axlarna — och slår eyewear-enablern</h2>
+      <p>Bästa enabler-vertikalen och bästa GLAS-lanseringen är samma. Det ger en sällsynt alignment: lansera en premium-smyckeslinje till GLAS 40+-kvinnopublik (bevisar efterfrågan + äger kunden) och bygg enablern under, med GLAS som ankarkund — samma enabler-tes, fast i en vertikal med <em>äkta</em> kund-pull.</p>
+      <div class="compare">
+        <div class="cc eyewear">
+          <div class="h">Eyewear · Typ C</div>
+          <ul>
+            <li>Samma produkt som hyllvaran</li>
+            <li>Bara brand-besparing (kapital)</li>
+            <li>Ingen kund-pull</li>
+            <li>Bra för GLAS — svag bas för enabler</li>
+          </ul>
+        </div>
+        <div class="cc jewel">
+          <div class="h">Smycken · Typ A</div>
+          <ul>
+            <li>Exakt fit + självuttryck = kund-värde</li>
+            <li>Metall-lager binder brutalt kapital</li>
+            <li>Öppet enabler-lager i EU/Norden</li>
+            <li>Samma publik som GLAS</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEDGER -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">Vad som är bevisat vs flaggat</div>
+    <h2 class="sec serif rv">Verifierat, estimat, eller <em>dödat</em></h2>
+    <div class="ledger rv">
+      <div class="ldr"><div class="st v">✓ Verifierat</div><div class="tx">Personalisering/självuttryck är kärn-tillväxtdrivaren i custom-smycken. Gildform är full-stack men <b>US-only</b>. Lokala guldsmeder har gjuteri-kapacitet (distribuerad modell genomförbar). POD/supplements/dental-enablern är stängd.</div></div>
+      <div class="ldr"><div class="st e">~ Estimat</div><div class="tx">Gildforms "cash-flow positive / no MOQ"-ekonomi = <b>vendor-self-report</b>, ej reviderat. Nordisk white-space är en <b>inferens</b> (Gildform US-only + en journalists "local jeweler"-omnämnande, 2-1) — ej direkt mätt.</div></div>
+      <div class="ldr"><div class="st x">✗ Dödat</div><div class="tx">Alla dollar-siffror för smyckesmarknaden föll i verifieringen (0-3): $42B/$104B/$1,3B — <b>citera dem inte</b>. unspun som "B2B-enabler" dödades (de kör eget brand).</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECO -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">Min rekommendation</div>
+    <h2 class="sec serif rv">Tre steg</h2>
+    <div class="reco">
+      <div class="r rv"><div class="n serif">1</div><p><b>Vertikal:</b> custom smycken, via distribuerad "online-pizza"-guldsmedsmodell, EU/Norden.</p></div>
+      <div class="r rv"><div class="n serif">2</div><p><b>Lansera:</b> en premium custom-smyckeslinje till GLAS 40+-kvinnopublik som ankar-efterfrågan — bygg enablern under, GLAS som första kund.</p></div>
+      <div class="r rv"><div class="n serif">3</div><p><b>Innan commit:</b> stäng den enda öppna frågan — finns redan en nordisk/europeisk custom-smyckes-enabler, och hur tätt är guldsmeds-/gjuteri-nätverket för en routnings-modell?</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="note">
+      Källor (urval): <a href="https://gildform.com/">Gildform</a> · <a href="https://www.additivemanufacturing.media/articles/the-future-of-jewelry-manufacturing-is-custom-on-demand-and-perfectly-sized">AM Media — custom/on-demand jewelry</a> · <a href="https://www.gelato.com/">Gelato</a> · <a href="https://www.okcapsule.com/">OK Capsule</a> · <a href="https://www.unspun.io/">unspun</a><br><br>
+      Genererad via deep-research-workflow (6 vinklar, 28 källor, 25 claims adversariellt verifierade: 21 bekräftade, 4 dödade), 2026. Enabler-kapabilitets-claims är till stor del vendor-marketing — verifierar VAD bolagen erbjuder, inte adoption/kvalitet/objektivt överlägsen ekonomi. Värdetyp A/B/C är ett analytiskt ramverk. Alla dollar-figurer för smyckesmarknaden är borttagna (dödade i verifiering).
+    </p>
+  </div>
+</footer>
+
+<script>
+  const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i%5,4)*55)+'ms';obs.observe(el)});
+</script>
+</body>
+</html>
